@@ -1,1 +1,1 @@
-export type ClientType = 'api' | 'cli' | 'sdk'
+export type ClientType = 'api' | 'cli' | 'sdk' | 'bedrock'

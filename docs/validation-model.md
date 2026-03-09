@@ -44,6 +44,37 @@ Get your API key from [console.anthropic.com](https://console.anthropic.com/)
 - Charges separately from your Claude Code subscription ([pricing](https://www.anthropic.com/pricing))
 - We use `TDD_GUARD_ANTHROPIC_API_KEY` (not `ANTHROPIC_API_KEY`) to prevent accidental charges. If you used the regular `ANTHROPIC_API_KEY`, Claude Code might use it for all your normal coding tasks, charging your API account instead of using your subscription.
 
+## Amazon Bedrock
+
+For teams using AWS infrastructure. Authenticates via the standard AWS credential provider chain — no extra setup if you already have AWS credentials configured.
+
+```bash
+VALIDATION_CLIENT=bedrock
+AWS_REGION=us-east-1  # or set via AWS CLI / IAM role
+```
+
+**With static credentials** (e.g. CI/CD):
+
+```bash
+VALIDATION_CLIENT=bedrock
+AWS_REGION=us-east-1
+AWS_ACCESS_KEY_ID=your_access_key
+AWS_SECRET_ACCESS_KEY=your_secret_key
+AWS_SESSION_TOKEN=your_session_token  # optional, for temporary credentials
+```
+
+**Model IDs** use Bedrock's format. Use the `global.` prefix for cross-region routing (recommended), or omit it for a specific regional endpoint:
+
+```bash
+# Global (recommended)
+TDD_GUARD_MODEL_VERSION=global.anthropic.claude-sonnet-4-6
+
+# Regional
+TDD_GUARD_MODEL_VERSION=anthropic.claude-sonnet-4-6
+```
+
+See [AWS Bedrock model IDs](https://docs.aws.amazon.com/bedrock/latest/userguide/models-regions.html) for the full list. You must [request model access](https://console.aws.amazon.com/bedrock/home#/modelaccess) in the AWS Console first.
+
 ## Model Selection
 
 Configure which Claude model to use for validation (default: `claude-sonnet-4-0`):

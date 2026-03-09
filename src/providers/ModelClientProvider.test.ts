@@ -3,6 +3,7 @@ import { ModelClientProvider } from './ModelClientProvider'
 import { Config } from '../config/Config'
 import { ClaudeCli } from '../validation/models/ClaudeCli'
 import { AnthropicApi } from '../validation/models/AnthropicApi'
+import { AnthropicBedrock } from '../validation/models/AnthropicBedrock'
 import { ClaudeAgentSdk } from '../validation/models/ClaudeAgentSdk'
 
 describe('ModelClientProvider', () => {
@@ -29,6 +30,15 @@ describe('ModelClientProvider', () => {
     const client = provider.getModelClient(config)
 
     expect(client).toBeInstanceOf(AnthropicApi)
+  })
+
+  test('returns AnthropicBedrock when config validationClient is bedrock', () => {
+    const config = new Config({ validationClient: 'bedrock' })
+
+    const provider = new ModelClientProvider()
+    const client = provider.getModelClient(config)
+
+    expect(client).toBeInstanceOf(AnthropicBedrock)
   })
 
   test('returns ClaudeAgentSdk when config validationClient is sdk', () => {

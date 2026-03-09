@@ -20,6 +20,35 @@
 
 For a consistent development environment with all dependencies pre-installed, see the [devcontainer setup guide](.devcontainer/README.md).
 
+## Local Installation
+
+To use a local clone as if it were installed globally (e.g. to test unreleased changes like Bedrock support):
+
+```bash
+npm install
+npm run build
+npm link
+```
+
+This makes the `tdd-guard` binary available system-wide, pointing at your local build. Configure it in your project's `.claude/settings.json` as normal, then set your env vars:
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [{ "matcher": "Edit|Write|MultiEdit", "hooks": [{ "type": "command", "command": "tdd-guard" }] }]
+  }
+}
+```
+
+When you pull changes and rebuild (`npm run build`), the linked binary picks them up automatically.
+
+To unlink when the package is published:
+
+```bash
+npm unlink -g tdd-guard
+npm install -g tdd-guard
+```
+
 ## Building
 
 Before running tests, install dependencies and build the TypeScript packages:

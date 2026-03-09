@@ -9,4 +9,8 @@ export type ConfigOptions = {
   modelVersion?: string
   linterType?: string
   validationClient?: ClientType
+  awsRegion?: string
+  awsAccessKey?: string
+  awsSecretKey?: string
+  awsSessionToken?: string
 }

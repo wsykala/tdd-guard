@@ -13,7 +13,7 @@ export const DEFAULT_MODEL_VERSION = 'claude-sonnet-4-0'
 export const DEFAULT_CLIENT: ClientType = 'sdk'
 export const DEFAULT_DATA_DIR = path.join('.claude', 'tdd-guard', 'data')
 
-const VALID_CLIENTS = new Set<string>(['api', 'cli', 'sdk'])
+const VALID_CLIENTS = new Set<string>(['api', 'cli', 'sdk', 'bedrock'])
 const MODEL_TYPE_TO_CLIENT: Record<string, ClientType> = {
   anthropic_api: 'api',
   claude_cli: 'cli',
@@ -27,6 +27,10 @@ export class Config {
   readonly linterType: string | undefined
   readonly modelVersion: string
   readonly validationClient: ClientType
+  readonly awsRegion: string | undefined
+  readonly awsAccessKey: string | undefined
+  readonly awsSecretKey: string | undefined
+  readonly awsSessionToken: string | undefined
 
   constructor(options?: ConfigOptions) {
     const mode = options?.mode ?? 'production'
@@ -38,6 +42,10 @@ export class Config {
     this.linterType = this.getLinterType(options)
     this.modelVersion = this.getModelVersion(options)
     this.validationClient = this.getValidationClient(options)
+    this.awsRegion = options?.awsRegion ?? process.env.AWS_REGION
+    this.awsAccessKey = options?.awsAccessKey ?? process.env.AWS_ACCESS_KEY_ID
+    this.awsSecretKey = options?.awsSecretKey ?? process.env.AWS_SECRET_ACCESS_KEY
+    this.awsSessionToken = options?.awsSessionToken ?? process.env.AWS_SESSION_TOKEN
   }
 
   private getDataDir(options?: ConfigOptions): string {

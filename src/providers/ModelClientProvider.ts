@@ -2,6 +2,7 @@ import { IModelClient } from '../contracts/types/ModelClient'
 import { Config } from '../config/Config'
 import { ClaudeCli } from '../validation/models/ClaudeCli'
 import { AnthropicApi } from '../validation/models/AnthropicApi'
+import { AnthropicBedrock } from '../validation/models/AnthropicBedrock'
 import { ClaudeAgentSdk } from '../validation/models/ClaudeAgentSdk'
 
 export class ModelClientProvider {
@@ -13,6 +14,8 @@ export class ModelClientProvider {
         return new ClaudeAgentSdk(actualConfig)
       case 'api':
         return new AnthropicApi(actualConfig)
+      case 'bedrock':
+        return new AnthropicBedrock(actualConfig)
       case 'cli':
         return new ClaudeCli(actualConfig)
       default:
